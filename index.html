@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faizan Ahmad — Mobile App Developer</title>
+<meta name="description" content="Faizan Ahmad — Flutter & cross-platform mobile app developer. BSCS student, University of Central Punjab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161B33;
+    --ink-soft:#3A3F5C;
+    --paper:#EFEFFB;
+    --paper-2:#FFFFFF;
+    --indigo:#5B5FEF;
+    --indigo-dim:#E6E6FC;
+    --coral:#FF6B6B;
+    --sage:#7EAE8F;
+    --sage-bg:#E6F2EA;
+    --line:rgba(22,27,51,0.10);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:10px;
+    --shadow: 0 20px 40px -20px rgba(22,27,51,0.25);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:84px; /* space for fixed tab bar */
+  }
+
+  h1,h2,h3{
+    font-family:'Sora', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  a{color:inherit;}
+
+  section{
+    padding:88px 24px;
+    max-width:1080px;
+    margin:0 auto;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:1080px;
+    margin:0 auto;
+    padding:28px 24px 0;
+  }
+  .topbar .brand{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+  }
+  .topbar .brand span{color:var(--indigo);}
+  .topbar .status{
+    display:flex;
+    gap:6px;
+    align-items:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--sage);display:inline-block;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+    padding-top:48px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--indigo);
+    background:var(--indigo-dim);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5vw, 3.4rem);
+    line-height:1.05;
+    font-weight:800;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--indigo);
+  }
+  .hero p.lede{
+    margin-top:20px;
+    font-size:1.08rem;
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:46ch;
+  }
+  .hero .cta-row{
+    margin-top:32px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    padding:13px 22px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:focus-visible{outline:3px solid var(--coral); outline-offset:2px;}
+  .btn-primary{background:var(--ink); color:var(--paper-2);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* ---------- Phone mockup (signature element) ---------- */
+  .phone-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .phone{
+    width:280px;
+    height:568px;
+    background:var(--ink);
+    border-radius:44px;
+    padding:14px;
+    box-shadow: var(--shadow);
+    position:relative;
+    transform:rotate(2deg);
+    transition: transform 0.4s ease;
+  }
+  .phone:hover{transform:rotate(0deg);}
+  .phone-screen{
+    width:100%;
+    height:100%;
+    background:var(--paper-2);
+    border-radius:32px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  .phone-statusbar{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 20px 6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem;
+    color:var(--ink);
+  }
+  .phone-app-header{
+    padding:6px 20px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .phone-app-header .app-name{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:1.1rem;
+  }
+  .phone-app-header .app-tag{
+    font-size:0.7rem;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .phone-feed{
+    padding:16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    overflow:hidden;
+    flex:1;
+  }
+  .feed-card{
+    background:var(--paper);
+    border-radius:16px;
+    padding:14px;
+    animation: floatIn 0.6s ease both;
+  }
+  .feed-card:nth-child(2){animation-delay:0.1s;}
+  .feed-card:nth-child(3){animation-delay:0.2s;}
+  @keyframes floatIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .feed-card .bar{
+    height:8px;
+    border-radius:6px;
+    background:var(--indigo-dim);
+    margin-bottom:8px;
+  }
+  .feed-card .bar.short{width:40%;}
+  .feed-card .bar.med{width:70%;}
+  .feed-card .bar.accent{background:var(--sage-bg);}
+  .phone-tabbar{
+    display:flex;
+    justify-content:space-around;
+    padding:12px 10px 8px;
+    border-top:1px solid var(--line);
+  }
+  .phone-tabbar .tdot{
+    width:22px;height:22px;border-radius:7px;background:var(--indigo-dim);
+  }
+  .phone-tabbar .tdot.active{background:var(--indigo);}
+  .phone-notch{
+    position:absolute;
+    top:14px; left:50%;
+    transform:translateX(-50%);
+    width:90px; height:22px;
+    background:var(--ink);
+    border-radius:0 0 16px 16px;
+  }
+
+  /* ---------- Section headers ---------- */
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:44px;
+  }
+  .sec-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--indigo);
+    font-size:0.85rem;
+  }
+  .sec-head h2{
+    font-size:clamp(1.6rem, 3vw, 2.1rem);
+  }
+
+  /* ---------- About / Education ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:32px;
+  }
+  .card{
+    background:var(--paper-2);
+    border-radius:var(--radius-md);
+    padding:28px;
+    border:1px solid var(--line);
+  }
+  .card h3{
+    font-size:1.1rem;
+    font-weight:700;
+  }
+  .card .meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--indigo);
+    margin-top:6px;
+    display:block;
+  }
+  .card p{
+    color:var(--ink-soft);
+    line-height:1.6;
+    margin-top:12px;
+    font-size:0.95rem;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .project-card{
+    background:var(--paper-2);
+    border-radius:var(--radius-md);
+    padding:32px;
+    border:1px solid var(--line);
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:28px;
+    align-items:start;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .project-card:hover{box-shadow:var(--shadow); transform:translateY(-3px);}
+  .project-icon{
+    width:52px;height:52px;
+    border-radius:16px;
+    background:var(--indigo-dim);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    color:var(--indigo);
+    font-size:1.2rem;
+    flex-shrink:0;
+  }
+  .project-body h3{font-size:1.3rem; font-weight:700;}
+  .project-body .stack{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .project-body p{
+    margin-top:14px;
+    color:var(--ink-soft);
+    line-height:1.65;
+    font-size:0.95rem;
+  }
+  .project-body ul{
+    margin:14px 0 0;
+    padding-left:18px;
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    line-height:1.7;
+  }
+  .project-year{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.8rem;
+    color:var(--indigo);
+    white-space:nowrap;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:24px;
+  }
+  .skill-block h3{
+    font-size:0.95rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.8rem;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:999px;
+  }
+  .chip.soft{background:var(--sage-bg); border-color:transparent; color:#2E5B41; font-family:'Inter',sans-serif; font-weight:500;}
+
+  /* ---------- Leadership ---------- */
+  .lead-card{
+    background:var(--ink);
+    color:var(--paper-2);
+    border-radius:var(--radius-lg);
+    padding:40px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:24px;
+    align-items:center;
+  }
+  .lead-card h3{font-size:1.3rem;}
+  .lead-card .meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:#B9BEF0;
+    margin-top:6px;
+    display:block;
+  }
+  .lead-card p{
+    color:#C7CADF;
+    line-height:1.65;
+    margin-top:14px;
+    max-width:60ch;
+    font-size:0.95rem;
+  }
+  .lead-badge{
+    width:64px;height:64px;
+    border-radius:18px;
+    background:var(--indigo);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',sans-serif;
+    font-weight:700;
+    font-size:1.4rem;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-card{
+    background:var(--indigo);
+    color:var(--paper-2);
+    border-radius:var(--radius-lg);
+    padding:56px;
+    text-align:center;
+  }
+  .contact-card h2{
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--paper-2);
+  }
+  .contact-card p{
+    color:var(--indigo-dim);
+    margin-top:14px;
+    font-size:1.02rem;
+  }
+  .contact-links{
+    margin-top:32px;
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .contact-links a{
+    background:rgba(255,255,255,0.12);
+    padding:12px 20px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.9rem;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition: background 0.15s ease;
+  }
+  .contact-links a:hover{background:rgba(255,255,255,0.22);}
+  .contact-links a:focus-visible{outline:2px solid white; outline-offset:2px;}
+
+  footer{
+    text-align:center;
+    padding:36px 24px 0;
+    color:var(--ink-soft);
+    font-size:0.8rem;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  /* ---------- Fixed tab bar (nav) ---------- */
+  .tabbar{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--ink);
+    border-radius:999px;
+    padding:8px;
+    display:flex;
+    gap:4px;
+    box-shadow:0 15px 40px -12px rgba(22,27,51,0.5);
+    z-index:100;
+  }
+  .tabbar a{
+    text-decoration:none;
+    color:#9EA3C4;
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:0.82rem;
+    padding:10px 18px;
+    border-radius:999px;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .tabbar a.active, .tabbar a:hover{
+    color:var(--ink);
+    background:var(--paper-2);
+  }
+  .tabbar a:focus-visible{outline:2px solid var(--coral); outline-offset:2px;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    .hero{grid-template-columns:1fr; gap:40px;}
+    .phone-wrap{order:-1;}
+    .phone{width:220px; height:446px; transform:rotate(0deg);}
+    .about-grid{grid-template-columns:1fr;}
+    .project-card{grid-template-columns:auto 1fr; }
+    .project-year{grid-column:1/-1;}
+    .skills-grid{grid-template-columns:1fr;}
+    .lead-card{grid-template-columns:1fr;}
+    section{padding:64px 20px;}
+    .contact-card{padding:36px 24px;}
+  }
+  @media (max-width: 480px){
+    .tabbar a{padding:9px 12px; font-size:0.72rem;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">faizan<span>.dev</span></div>
+    <div class="status"><span class="dot"></span> available for opportunities</div>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div>
+      <span class="eyebrow">● BSCS — 6th Semester, UCP Lahore</span>
+      <h1>Building mobile apps<br>that feel <em>native</em>,<br>not just functional.</h1>
+      <p class="lede">I'm Faizan Ahmad — a Flutter developer who turns everyday problems into cross-platform apps with clean UI, smooth state management, and real attention to detail.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">See my projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-statusbar">
+            <span>9:41</span>
+            <span>●●● 100%</span>
+          </div>
+          <div class="phone-app-header">
+            <div class="app-name">Foodgram</div>
+            <div class="app-tag">Discover • Share • Save</div>
+          </div>
+          <div class="phone-feed">
+            <div class="feed-card">
+              <div class="bar med"></div>
+              <div class="bar short accent"></div>
+            </div>
+            <div class="feed-card">
+              <div class="bar med"></div>
+              <div class="bar short accent"></div>
+            </div>
+            <div class="feed-card">
+              <div class="bar med"></div>
+              <div class="bar short accent"></div>
+            </div>
+          </div>
+          <div class="phone-tabbar">
+            <div class="tdot active"></div>
+            <div class="tdot"></div>
+            <div class="tdot"></div>
+            <div class="tdot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About &amp; Education</h2></div>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Summary</h3>
+        <p>Motivated and detail-oriented Computer Science student with a strong focus on mobile app development and cross-platform solutions. Skilled in building responsive, user-centric apps with Flutter, and passionate about scalable, app-driven systems.</p>
+      </div>
+      <div class="card">
+        <h3>University of Central Punjab, Lahore</h3>
+        <span class="meta">BS Computer Science · Oct 2023 – Present</span>
+        <p>Currently in 6th semester, focused on mobile development, software design, and problem solving. Previously completed Pre-Engineering at Punjab College.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="work">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Projects</h2></div>
+    <div class="projects">
+
+      <div class="project-card">
+        <div class="project-icon">Fg</div>
+        <div class="project-body">
+          <h3>Foodgram</h3>
+          <div class="stack">Flutter · Dart · Cross-platform</div>
+          <p>A food discovery mobile app where users can share recipes, explore cuisines, save favourites, and connect with other food enthusiasts.</p>
+          <ul>
+            <li>Custom navigation and clean UI/UX design</li>
+            <li>State management for a smooth, real-world feature set</li>
+          </ul>
+        </div>
+        <div class="project-year">2024</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">Tf</div>
+        <div class="project-body">
+          <h3>TaskFlow</h3>
+          <div class="stack">Flutter · Dart · Cross-platform</div>
+          <p>A personal productivity and task manager app for setting deadlines, tracking progress, and staying organized through an intuitive dashboard.</p>
+          <ul>
+            <li>Local data persistence and priority-based task sorting</li>
+            <li>Push notification reminders with a clean Material Design UI</li>
+          </ul>
+        </div>
+        <div class="project-year">2025</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h3>Technical</h3>
+        <div class="chip-row">
+          <span class="chip">Flutter</span>
+          <span class="chip">Dart</span>
+          <span class="chip">C++</span>
+          <span class="chip">Python</span>
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Soft Skills</h3>
+        <div class="chip-row">
+          <span class="chip soft">Problem Solving</span>
+          <span class="chip soft">Attention to Detail</span>
+          <span class="chip soft">Team Collaboration</span>
+          <span class="chip soft">Quick Learner</span>
+          <span class="chip soft">Self-Motivated</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Languages</h3>
+        <div class="chip-row">
+          <span class="chip soft">English</span>
+          <span class="chip soft">Urdu</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Certifications</h3>
+        <div class="chip-row">
+          <span class="chip soft">MS Office — Lahore Scholars, 2022</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Leadership</h2></div>
+    <div class="lead-card">
+      <div>
+        <h3>University of Central Punjab — CS Society</h3>
+        <span class="meta">Active Member &amp; Collaborator · Oct 2023 – Present</span>
+        <p>Actively participate in organizing tech events, coding competitions, and workshops. Contribute to team-based society projects, demonstrating leadership, event coordination, and collaborative problem solving.</p>
+      </div>
+      <div class="lead-badge">CS</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-card">
+      <h2>Let's build something together.</h2>
+      <p>Open to internships, freelance work, and collaborations in mobile app development.</p>
+      <div class="contact-links">
+        <a href="mailto:faizanahmad100600@gmail.com">✉ Email</a>
+        <a href="tel:+923289477823">📞 Call</a>
+        <a href="https://linkedin.com/in/faizan-ahmad-357a43296">in LinkedIn</a>
+      </div>
+    </div>
+    <footer>Faizan Ahmad · Cantt, Lahore · Built &amp; deployed on the cloud</footer>
+  </section>
+
+  <!-- FIXED TAB BAR NAV -->
+  <nav class="tabbar" aria-label="Primary">
+    <a href="#home" class="tab-link active">Home</a>
+    <a href="#work" class="tab-link">Work</a>
+    <a href="#skills" class="tab-link">Skills</a>
+    <a href="#contact" class="tab-link">Contact</a>
+  </nav>
+
+  <script>
+    // Scroll-spy for the fixed tab bar
+    const links = document.querySelectorAll('.tab-link');
+    const sections = ['home','work','skills','contact'].map(id => document.getElementById(id));
+
+    function setActive(){
+      let current = sections[0].id;
+      const scrollPos = window.scrollY + window.innerHeight * 0.4;
+      sections.forEach(sec => {
+        if (sec.offsetTop <= scrollPos) current = sec.id;
+      });
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', setActive, {passive:true});
+    setActive();
+  </script>
+</body>
+</html>
